@@ -30,12 +30,23 @@ def require(ok, reason):
         raise RuntimeError(reason)
 
 
+def _retry_sharing(operation, *args, **kwargs):
+    """A concurrent Windows open, rename or delete can briefly deny access."""
+    for attempt in range(41):
+        try:
+            return operation(*args, **kwargs)
+        except PermissionError:
+            if attempt == 40:
+                raise
+            time.sleep(.025)
+
+
 def atomic(path, data):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
         tmp = Path(f.name)
         f.write(data.encode("utf-8"))
     try:
-        os.replace(tmp, path)
+        _retry_sharing(os.replace, tmp, path)
     finally:
         tmp.unlink(missing_ok=True)
 
@@ -111,12 +122,12 @@ def running():
 def current():
     """Never connect to a port to guess its owner. Require both local records."""
     try:
-        record = json.loads(ACTIVE.read_text("utf-8"))
+        record = json.loads(_retry_sharing(ACTIVE.read_text, "utf-8"))
         port = record["port"]
         if (type(port) is int and 1 <= port <= 65535 and
                 type(record["pid"]) is int and isinstance(record["nonce"], str)):
             owner = ROOT / "work/app" / f"server-{port}.json"
-            identity = json.loads(owner.read_text("utf-8"))
+            identity = json.loads(_retry_sharing(owner.read_text, "utf-8"))
             if (identity["pid"] == record["pid"] and identity["nonce"] == record["nonce"]
                     and running()):
                 return record
@@ -125,22 +136,27 @@ def current():
     return None
 
 
+def _stop_requested(nonce):
+    try:
+        return STOP.read_text("utf-8") == nonce
+    except (OSError, UnicodeError):
+        # An unreadable flag is never authority to stop. Poll again next tick.
+        return False
+
+
 def watch(server, nonce, done):
     while not done.wait(.25):
-        try:
-            if STOP.read_text("utf-8") == nonce:
-                server.request_shutdown()
-                return
-        except FileNotFoundError:
-            pass
+        if _stop_requested(nonce) and not done.is_set():
+            server.request_shutdown()
+            return
 
 
 def serve(port, no_tray=False):
     # Hold the lifetime lock through Controller.close(), including pending work.
     with locked("instance.lock", 3) as acquired:
         require(acquired, "本目录的播放器已在运行")
-        ACTIVE.unlink(missing_ok=True)
-        STOP.unlink(missing_ok=True)
+        _retry_sharing(ACTIVE.unlink, missing_ok=True)
+        _retry_sharing(STOP.unlink, missing_ok=True)
         from app.controller import Controller
         from app.library import Library
         from app.launch import run_server
@@ -154,14 +170,14 @@ def serve(port, no_tray=False):
 
         def draining():
             done.set()
-            ACTIVE.unlink(missing_ok=True)
+            _retry_sharing(ACTIVE.unlink, missing_ok=True)
 
         try:
             run_server(Controller(Library(ROOT), Engine()), port, nonce=nonce,
                        no_tray=no_tray, fallback=True, ready=ready, stopping=draining)
         finally:
             draining()
-            STOP.unlink(missing_ok=True)
+            _retry_sharing(STOP.unlink, missing_ok=True)
 
 
 def start(port, no_browser, no_tray=False):
@@ -202,7 +218,7 @@ def stop():
         print("本目录的播放器没有运行。")
         return
     record = current()
-    if record:
+    if record and not _stop_requested(record["nonce"]):
         atomic(STOP, record["nonce"])
     deadline = time.monotonic() + 90
     while running():
