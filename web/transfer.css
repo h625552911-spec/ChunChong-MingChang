@@ -1,0 +1,141 @@
+/* Keep the selected song's action next to its artwork, outside the library controls. */
+#export {
+  display:flex; width:100%; height:33px; margin-top:13px;
+  color:#d0dbd4; font-size:13px; gap:8px;
+}
+#export .icon { width:16px }
+#downloadBar, #downloadFile, .transfer .file-line, .transfer .choice-head,
+.transfer .transfer-actions, .transfer label, .tone-legend {
+  display:flex; align-items:center; gap:9px;
+}
+#downloadBar {
+  min-height:37px; justify-content:center; background:#21352a; color:var(--green);
+  font-size:13px; padding:0 var(--pad);
+}
+#downloadName, .transfer .file-line strong {
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;
+}
+#downloadFile { color:inherit; text-underline-offset:3px; white-space:nowrap }
+#downloadFile .icon { width:15px }
+#downloadDismiss { width:28px; height:28px }
+.transfer {
+  width:min(620px,94vw); max-height:92vh; max-height:92dvh; padding:0 24px 22px;
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
+}
+.transfer .section-bar { min-height:64px }
+.transfer h2 { font-size:18px }
+.transfer strong { font-size:14px; font-weight:600 }
+.transfer .file-line { gap:10px; min-width:0 }
+.transfer > .file-line {
+  padding:12px 14px; border-radius:8px; background:#14191a;
+  border:1px solid #31393a;
+}
+.transfer > .file-line .icon { color:var(--green) }
+.transfer > .file-line small { flex:none; margin-left:auto }
+.transfer p { margin-top:11px; color:var(--soft); font-size:13px; line-height:1.6; overflow-wrap:anywhere }
+.transfer .transfer-error { color:var(--peach) }
+.transfer .transfer-error:empty { display:none }
+.transfer .choice-head { justify-content:space-between; margin:18px 0 10px }
+.transfer .choice-head small { text-align:right }
+.transfer label { gap:7px; white-space:nowrap; cursor:pointer }
+.transfer input[type=checkbox] { width:17px; height:17px; accent-color:var(--green); cursor:pointer }
+.transfer .process-options {
+  display:flex; flex-wrap:wrap; gap:11px clamp(16px,3vw,40px); margin-top:18px;
+  border-bottom:1px solid #343d40; padding-bottom:18px;
+}
+.process-options label:first-child { color:#bcd4c1; cursor:default }
+.process-options :disabled { cursor:default }
+#importDialog .choice-head label { font-weight:600; cursor:text }
+#prepareClear { width:40px; font-size:13px }
+#prepareLyrics label { margin-left:auto; color:var(--soft); font-size:13px }
+#prepareLanguage { width:118px; height:34px }
+#preparePick { height:34px }
+#prepareText {
+  width:100%; display:block; margin:8px 0 0; min-height:72px; max-height:36dvh; resize:vertical;
+  padding:9px 12px; border:1px solid #3a4244; border-radius:8px;
+  background:#131719; color:var(--ink); font:inherit; line-height:1.6;
+}
+#prepareText::placeholder { color:var(--dim) }
+.tone-grid { display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:4px }
+.tone-grid button, .codecs button {
+  background:#171b1d; border:1px solid #384143; padding:0; border-radius:7px; position:relative;
+}
+.tone-grid button { font-size:13px; height:38px }
+.tone-grid [aria-pressed=true], .codecs [aria-pressed=true] {
+  color:var(--green); border-color:#77b986; background:#23372b;
+}
+.tone-grid [aria-pressed=true]:not(:disabled):hover, .codecs [aria-pressed=true]:not(:disabled):hover {
+  color:var(--green); background:#2c4737;
+}
+#prepareKeys [data-key="0"]:disabled { opacity:.85 }
+#exportKeys button { padding-bottom:6px }
+#exportKeys .ready::after, #exportKeys .pending::after, .tone-legend small:not(:last-child)::before {
+  content:""; width:5px; height:5px; display:block; border-radius:50%; background:var(--green);
+}
+#exportKeys .ready::after, #exportKeys .pending::after { position:absolute; bottom:4px }
+#exportKeys .pending::after, #pendingLegend::before { background:var(--peach) }
+#pendingLegend.unavailable::before { background:var(--dim) }
+.tone-legend { gap:16px; margin-top:8px }
+.tone-legend small { display:inline-flex; align-items:center; gap:5px }
+#exportPlan { margin-left:auto; text-align:right }
+.codecs { margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:10px }
+.codecs button { flex-direction:column; align-items:flex-start; height:auto; padding:12px 14px; gap:4px }
+.codecs [aria-pressed=true]::after {
+  content:""; position:absolute; top:15px; right:15px; width:5px; height:10px;
+  border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+.transfer .transfer-actions { justify-content:flex-end; margin-top:20px; border-top:1px solid #343d40; padding-top:16px }
+.transfer-actions .bare { width:54px }
+#exportEstimate { margin-right:auto; font-size:13px }
+@media (min-width:761px) and (max-height:680px) {
+  #export { margin-top:7px; height:29px }
+  .art { max-height:24vh }
+}
+@media (max-width:760px) {
+  #export { width:auto; height:29px; font-size:12px; padding:0 9px; margin-top:8px }
+  #downloadBar { font-size:12px; gap:6px; min-height:32px }
+  #downloadFile { gap:4px }
+  .transfer { padding:0 16px 16px }
+  .transfer .section-bar { min-height:53px }
+  .transfer .choice-head { margin-top:14px }
+  .transfer .process-options { margin-top:14px; padding-bottom:14px }
+}
+@media (max-width:615px) {
+  .tone-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px }
+  .tone-grid [data-key="0"] { grid-column:1/-1; grid-row:1 }
+  .tone-grid button { height:35px }
+  .transfer .transfer-actions { margin-top:14px; padding-top:12px }
+  .transfer .file-line { gap:7px }
+  .transfer .process-options { font-size:13px; gap:12px }
+  .process-options small { display:none }
+  .transfer input[type=checkbox] { width:16px; height:16px }
+  .codecs { gap:7px; margin-top:16px }
+  .codecs button { padding:10px 9px }
+  .codecs strong { font-size:13px }
+  .codecs small { font-size:11px; white-space:normal; text-align:left }
+  #prepareLanguage { width:94px }
+  #preparePick { padding:0 9px; font-size:13px }
+  #exportEstimate { font-size:12px }
+}
+@media (max-width:400px) {
+  #preparePick .icon { display:none }
+  #prepareLanguage { width:85px }
+  #prepareClear { width:32px }
+  .transfer .choice-head small { font-size:11px }
+  .transfer .process-options { gap:9px; font-size:12px }
+  .transfer label { gap:4px }
+  .transfer .transfer-actions { gap:4px }
+  .transfer-actions .primary { padding:0 10px }
+  .tone-legend { gap:9px }
+  .tone-legend small { font-size:11px }
+  .codecs [aria-pressed=true]::after { display:none }
+}
+@media (max-height:710px) {
+  #importDialog { padding-bottom:14px }
+  #importDialog .section-bar { min-height:48px }
+  #importDialog > .file-line { padding:9px 12px }
+  #importDialog .process-options { margin-top:12px; padding-bottom:12px }
+  #importDialog .choice-head { margin:12px 0 7px }
+  #importDialog .transfer-actions { margin-top:12px; padding-top:12px }
+  #prepareText { height:75px }
+}

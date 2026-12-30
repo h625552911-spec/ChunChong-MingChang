@@ -1,0 +1,64 @@
+春虫鸣唱 1.0.0 · 组件来源与许可
+
+项目原创代码采用 Mozilla Public License 2.0。第三方代码、运行库、模型和配置沿用各自条款。
+版本源码和构建文件
+https://github.com/h625552911-spec/ChunChong-MingChang/tree/v1.0.0
+原创代码许可
+https://github.com/h625552911-spec/ChunChong-MingChang/blob/v1.0.0/LICENSE
+第三方声明及随附许可索引
+https://github.com/h625552911-spec/ChunChong-MingChang/blob/v1.0.0/THIRD-PARTY.md
+
+模型与配置
+源码和首装包均不含模型权重。首次安装会从上游获取模型和运行库，完整安装后可离线使用。
+三个模型的原始下载地址、文件大小与 SHA-256 见 packaging/models.json。
+https://github.com/h625552911-spec/ChunChong-MingChang/blob/v1.0.0/MODELS.md
+
+• Kim Mel-Band RoFormer，Kimberley Jensen。模型卡标注 MIT。
+  https://huggingface.co/KimberleyJSN/melbandroformer
+• Mel-Band RoFormer Karaoke 10.1956，aufr33 与 viperx。权重由 Nomad Karaoke 提供镜像。
+  https://huggingface.co/nomadkaraoke/public_uvr_models/blob/f47f33a33c05035e6829432e3063c2e37a99263f/mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt
+  尚未确认该权重的独立再分发授权。相关讨论见
+  https://github.com/Anjok07/ultimatevocalremovergui/issues/2295
+• 两款分离模型的 YAML 配置来自 python-audio-separator。配置和权重的许可应分别核对。
+  https://github.com/nomadkaraoke/python-audio-separator/releases/tag/model-configs
+• Qwen3-ForcedAligner-0.6B，Qwen 团队。模型卡标注 Apache-2.0。
+  https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B
+  本地强制对齐使用 qwen-asr 0.0.6 的 Transformers 后端及韩语词典。
+  https://pypi.org/project/qwen-asr/0.0.6/
+
+分离与变调源码
+• RoFormer 推理代码及设备辅助模块取自 python-audio-separator，保留 karaokenerds 的 MIT 许可。
+  https://github.com/nomadkaraoke/python-audio-separator/tree/f5aa3fd4bcc49a0ce6fa4e4f13e3d5fc469d1859/audio_separator/separator/uvr_lib_v5
+  相关 BS-RoFormer 实现由 Phil Wang 发布，采用 MIT 许可。
+  https://github.com/lucidrains/BS-RoFormer
+• 变调使用 Signalsmith Stretch 1.4.0 和 Signalsmith Linear 0.6.4，均采用 MIT 许可。
+  https://github.com/Signalsmith-Audio/signalsmith-stretch/tree/a670068d9aeb64913331d5cc29337b19a457a7df
+  https://github.com/Signalsmith-Audio/linear/tree/de55e6a50ffcf6f8f43f649692d94691c7025151
+  本项目使用 LLVM-MinGW 20261215 UCRT x86_64 编译 dsp/signalsmith/time.dll。
+  SHA-256  76d11630c560c4c56970041fbd1d0bbfc88901465525e29566fd5a1f6c60209f
+  Signalsmith、LLVM、MinGW-w64 运行库和 winpthreads 的许可与声明见 dsp/signalsmith/licenses。
+  https://github.com/mstorsjo/llvm-mingw/releases/tag/20261215
+
+运行环境
+• CPython 3.11.5 Windows x64。许可和版权声明见 python-base/LICENSE.txt。
+  https://www.python.org/downloads/release/python-3115/
+• FFmpeg 和 ffprobe 使用 Gyan 的 Windows 9.1 essentials 构建（GPLv3）。
+  许可和编译信息见 ffmpeg/LICENSE 和 ffmpeg/README.txt。
+  https://github.com/GyanD/codexffmpeg/releases/tag/9.1
+  https://github.com/FFmpeg/FFmpeg/commit/74e4393595
+• 依赖文件的版本、来源与校验值见 packaging/runtime-lock.json。
+  安装后各组件的许可、声明和元数据见相应环境 Lib/site-packages 下的包目录及 .dist-info 目录。
+• sounddevice 使用 PortAudio，作者为 Ross Bencina 和 Phil Burk。
+  Windows 构建含 WASAPI 与启用 ASIO 的版本。Steinberg ASIO SDK 适用其自身条款。
+  https://github.com/spatialaudio/portaudio-binaries
+  SoundFile 使用 libsndfile，适用其独立许可。
+  https://github.com/libsndfile/libsndfile
+• 旋律分析使用 Praat、Parselmouth 和 SciPy，无需另外下载模型权重。
+  https://github.com/YannickJadoul/Parselmouth
+• 分离和对齐使用 PyTorch 2.11.0+cu128。NVIDIA CUDA 和 cuDNN 等组件适用各自条款。
+  https://pytorch.org/
+  https://docs.nvidia.com/cuda/archive/12.8.0/eula/index.html
+  https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/eula.html
+
+音频、歌词与封面由用户提供。软件许可不授予相关内容的使用权。
+分享分轨、变调音频或演唱 HTML 前，请确认有权分享其中的内容。

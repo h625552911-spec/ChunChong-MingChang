@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>春虫鸣唱 1.0.0</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/player.css">
+  <link rel="stylesheet" href="/lyrics.css">
+  <link rel="stylesheet" href="/transfer.css">
+  <link rel="stylesheet" href="/guide.css">
+  <script defer src="/melody.js"></script>
+  <script defer src="/lyrics.js"></script>
+  <script defer src="/transfer.js"></script>
+  <script defer src="/app.js"></script>
+  <script defer src="/guide.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h13m-3-3 3 3-3 3M20 13v2a3 3 0 0 1-3 3H4m3 3-3-3 3-3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14V3m-4 4 4-4 4 4M5 10H3v9c0 1 1 2 2 2h14c1 0 2-1 2-2v-9h-2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16M4 10h12M4 15h16M4 20h9"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15-1 6 6-1L21 8l-5-5ZM13 6l5 5M14 20h7"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M14 4v16M7 9l3 3-3 3"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h3v8H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-3v8h3a2 2 0 0 0 2-2z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M3 5h16M3 11h9M3 17h6m9 .5V10l3 1"/><ellipse cx="15" cy="17.5" rx="3" ry="2.5"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></symbol>
+  <symbol id="i-plot" viewBox="0 0 24 24"><path d="M2 16h4m2-5h5m2-5h7m-5 11h4" stroke-width="3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h3q1 0 2-5t3 5 3 5 3-5 3-1 3 1"/></symbol>
+  <symbol id="i-instrument" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m2.8-11q7 7 0 14"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M3 7h5c4 0 5 10 9 10h4m-3 3 3-3-3-3M3 17h5q1.5 0 2-1.5M14 8.5Q15.5 7 17 7h4m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.6Q6 2.4 8 3.6l12 7q2 1.4 0 2.8l-12 7Q6 21.6 6 19.4z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14m14-14L8 12l11 7z" fill="currentColor" stroke-width="2.3"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z" fill="currentColor" stroke-width="2.3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 0 3-5L4 8m0-5v5h5M14 9h-3l-.5 3q4.5-1.1 3.6 2.2Q13 16.4 10.4 15"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="M20 10A8.5 8.5 0 1 1 17 5l3 3m0-5v5h-5M14 9h-3l-.5 3q4.5-1.1 3.6 2.2Q13 16.4 10.4 15"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 3v6h-6M3 21v-6h6m12-6a9 9 0 0 0-17-1m-1 7a9 9 0 0 0 17 1"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><path d="M2 10v4m4-9v14m4-12v10m4-14v18m4-14v10m4-7v4"/></symbol>
+  <symbol id="i-harmony" viewBox="0 0 24 24"><path d="M2 8q2-6 5 0t5 0 5 0 5 0M2 16q2-6 5 0t5 0 5 0 5 0"/></symbol>
+</svg>
+
+<header>
+  <h1 aria-label="春虫鸣唱">
+    <svg class="mark" viewBox="0 0 44 40" aria-hidden="true" fill="currentColor">
+      <path d="M18 22C2 22 1 6 1 3c11 .3 19 7 17 19M26 22C42 22 43 6 43 3c-11 .3-19 7-17 19"/>
+      <path d="M17 25Q4 24 4 36q12-1 13-11m10 0q13-1 13 11-12-1-13-11" opacity=".8"/>
+      <path d="M22 15v16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="8" r="2.6"/>
+    </svg>
+    <svg class="wordmark" viewBox="0 0 111 25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 4h19M4 8h17M1 12h23M13 1q-2 11-12 17m14-6q3 5 9 6M7 24v-9h11v9m-11-5h11M7 23h11"/>
+      <path d="M32 16V6h16v10m-16-2h16M40 1v20m-11 1q12 0 21-2m-3-4 5 8"/>
+      <path d="M59 20V5h5v14h-5M73 1l-2 3m-3 0h10l-1 6h-3m-4-4 3 2M68 3v11h11l-1 9h-5m-7-4h9"/>
+      <path d="M87 20V5h5v14h-5m9-8V3h12v8zm0-4h12M95 24V14h14v10m-14-6h14m-14 5h14"/>
+    </svg>
+  </h1>
+  <div class="routing">
+    <div class="route" id="output">
+      <svg class="icon"><use href="#i-out"/></svg>
+      <div class="route-info"><strong id="outName">未选择输出</strong><small id="outChannels">左 —　右 —</small></div>
+      <div class="levels"><div><span>L</span><i id="levelL"></i></div><div><span>R</span><i id="levelR"></i></div></div>
+    </div>
+    <div class="route" id="input">
+      <svg class="icon"><use href="#i-mic"/></svg>
+      <div class="route-info"><strong id="inName">输入关闭</strong><small id="inChannels">通道 —</small></div>
+      <div class="levels"><div><span>IN</span><i id="levelIn"></i></div></div>
+    </div>
+    <button id="audio" class="outline" aria-label="音频设置" disabled><svg class="icon"><use href="#i-audio"/></svg><span id="audioLabel">音频设置</span></button>
+  </div>
+</header>
+<div id="notice" role="status" hidden><span id="noticeText"></span><button id="dismiss" class="bare" aria-label="隐藏提示"><svg class="icon"><use href="#i-close"/></svg></button></div>
+<div id="downloadBar" role="status" hidden>
+  <span id="downloadName"></span>
+  <a id="downloadFile" download><svg class="icon"><use href="#i-download"/></svg>下载演唱文件</a>
+  <button class="bare" id="downloadDismiss" aria-label="关闭下载提示"><svg class="icon"><use href="#i-close"/></svg></button>
+</div>
+
+<div class="workspace">
+  <aside>
+    <section class="current">
+      <div class="art"><svg class="icon"><use href="#i-music"/></svg><img alt="" id="cover" hidden></div>
+      <div class="metadata">
+        <div class="title-line"><h2 id="title">未选择歌曲</h2><small id="mode" hidden></small></div>
+        <p id="artist"></p>
+        <button id="export" class="outline" disabled><svg class="icon"><use href="#i-share"/></svg><span id="exportLabel">导出演唱文件</span></button>
+      </div>
+      <button id="repeat" class="outline" aria-label="单曲循环" aria-pressed="false" title="开启单曲循环" hidden disabled><svg class="icon"><use href="#i-repeat"/></svg><span><span>单曲</span>循环</span></button>
+    </section>
+    <section class="library" id="library">
+      <div class="section-bar">
+        <h2><svg class="icon"><use href="#i-library"/></svg>曲库 <span id="count"></span></h2>
+        <button class="bare" id="searchToggle" aria-label="搜索曲库" aria-expanded="false" title="搜索曲库"><svg class="icon"><use href="#i-search"/></svg></button>
+        <button id="import" class="flat" title="导入本地音频或演唱 HTML" disabled><svg class="icon"><use href="#i-add"/></svg>导入</button>
+        <input id="files" type="file" accept="audio/*,.opus,.flac,.m4a,.wav,.ogg,.mp3,.aac,.aiff,.ape,.wma,.html,.htm" hidden>
+      </div>
+      <input type="search" id="search" placeholder="搜索歌名或歌手" aria-label="搜索歌名或歌手" hidden>
+      <div id="songs" aria-label="本地曲库"></div>
+      <p class="drop-hint"><svg class="icon"><use href="#i-upload"/></svg>拖入音频、歌词或演唱 HTML</p>
+    </section>
+  </aside>
+  <main>
+    <div id="practice">
+      <section class="melody">
+        <div class="section-bar">
+          <h2><svg class="icon"><use href="#i-plot"/></svg>旋律</h2>
+          <div class="legend">
+            <button id="notes" class="bare" aria-pressed="true"><i></i>主旋律</button>
+            <button id="curve" class="bare" aria-pressed="true"><svg class="icon"><use href="#i-wave"/></svg>原唱曲线</button>
+          </div>
+          <div class="zoom">
+            <button id="less" class="bare" aria-label="缩小旋律视图" title="缩小"><svg class="icon"><use href="#i-minus"/></svg></button>
+            <span id="span" title="可见时间范围">10 s</span>
+            <button id="more" class="bare" aria-label="放大旋律视图" title="放大"><svg class="icon"><use href="#i-add"/></svg></button>
+          </div>
+          <button id="lyricsShow" class="flat" aria-controls="lyricsPanel" title="展开歌词" hidden><svg class="icon"><use href="#i-text"/></svg>歌词</button>
+        </div>
+        <div class="chart">
+          <canvas id="plot" role="slider" tabindex="0" aria-label="旋律时间轴，拖动或用方向键定位" aria-valuemin="0"></canvas>
+          <div id="analysis">
+            <svg class="icon"><use href="#i-plot"/></svg>
+            <p id="reason">正在连接播放器…</p>
+            <button id="analyze" class="outline" hidden>分析旋律</button>
+          </div>
+          <button id="phrase" class="flat" hidden></button>
+        </div>
+      </section>
+      <section id="lyricsPanel" aria-labelledby="lyricsTitle">
+        <div class="section-bar">
+          <h2 id="lyricsTitle"><svg class="icon"><use href="#i-text"/></svg>歌词</h2>
+          <button id="lyricAlign" class="flat" disabled>本地对齐</button>
+          <button id="lyricEdit" class="bare" title="导入、编辑或校时" aria-label="导入、编辑或校时" disabled><svg class="icon"><use href="#i-edit"/></svg></button>
+          <button id="lyricsHide" class="bare" title="收起歌词" aria-label="收起歌词" aria-controls="lyricsPanel"><svg class="icon"><use href="#i-collapse"/></svg></button>
+        </div>
+        <div id="lyricBoard">
+          <div id="lyricInfo" hidden>
+            <span id="lyricPhase"></span>
+            <button id="lyricFollow" class="bare" hidden>回到当前</button>
+            <button id="lyricTiming" class="bare" hidden>校时</button>
+          </div>
+          <div id="lyricLines" tabindex="0" aria-label="歌词，点按已定时的句子可跳转" hidden></div>
+          <div id="lyricEmpty">
+            <p id="lyricReason">选择歌曲后查看歌词</p>
+            <button id="lyricStart" class="outline" hidden><svg class="icon"><use href="#i-add"/></svg>导入或粘贴</button>
+            <small id="lyricTypes" hidden>LRC · SRT · VTT · TXT</small>
+            <button id="lyricRetry" class="outline" hidden>重新读取</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="transport" aria-label="播放控制">
+      <div class="scrub">
+        <canvas id="overview" aria-hidden="true"></canvas>
+        <input type="range" id="progress" min="0" max="1" step="0.001" value="0" aria-label="播放进度" disabled>
+        <output id="preview" hidden></output>
+      </div>
+      <div class="controls">
+        <div class="clock"><strong id="elapsed">00:00</strong><span>/</span><time id="total">00:00</time></div>
+        <div class="playback">
+          <button id="previous" class="bare" title="上一首" aria-label="上一首" disabled><svg class="icon"><use href="#i-prev"/></svg></button>
+          <button id="back" class="bare" title="后退 5 秒（←）" aria-label="后退 5 秒" disabled><svg class="icon"><use href="#i-back"/></svg></button>
+          <button id="play" title="播放（空格）" aria-label="播放" disabled><svg class="icon"><use href="#i-play"/></svg></button>
+          <button id="forward" class="bare" title="前进 5 秒（→）" aria-label="前进 5 秒" disabled><svg class="icon"><use href="#i-forward"/></svg></button>
+          <button id="next" class="bare" title="下一首" aria-label="下一首" disabled><svg class="icon"><use href="#i-next"/></svg></button>
+        </div>
+        <div class="pitch">
+          <button id="resetKey" class="bare" title="恢复原调" hidden>原调</button>
+          <div class="stepper">
+            <button id="down" class="bare" aria-label="降半音" title="降半音" disabled><svg class="icon"><use href="#i-minus"/></svg></button>
+            <button id="pitchMenu" class="bare" aria-expanded="false" title="选择调号" disabled><span id="key">原调</span><svg class="icon"><use href="#i-down"/></svg></button>
+            <button id="up" class="bare" aria-label="升半音" title="升半音" disabled><svg class="icon"><use href="#i-add"/></svg></button>
+          </div>
+          <div id="keys" hidden>
+            <div class="pitch-heading"><strong>升降调</strong><small id="pitchEngine"></small></div>
+            <div id="keyList" role="group" aria-label="选择半音数"></div>
+            <small id="keyLegend">原调直通 · 绿点表示已就绪</small>
+            <small id="keyHint">选择其余调号后将在后台生成</small>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="mixer" aria-label="混音">
+      <div id="stems" hidden>
+        <div class="faders">
+          <div class="track" id="instTrack">
+            <div>
+              <button class="bare" id="instToggle" aria-label="伴奏开关" aria-pressed="false">
+                <svg class="icon"><use href="#i-instrument"/></svg>伴奏<i aria-hidden="true"></i>
+              </button>
+              <output id="instValue" for="inst">—</output>
+            </div>
+            <input type="range" id="inst" min="0" max="100" value="0" aria-label="伴奏音量">
+          </div>
+          <div class="track" id="vocalsTrack">
+            <div>
+              <button class="bare" id="vocalsToggle" aria-label="人声开关" aria-pressed="false">
+                <svg class="icon"><use href="#i-mic"/></svg><span id="vocalsLabel">人声</span><i aria-hidden="true"></i>
+              </button>
+              <output id="vocalsValue" for="vocals">—</output>
+            </div>
+            <input type="range" id="vocals" min="0" max="100" value="0" aria-label="人声音量">
+          </div>
+          <div class="track" id="backingTrack" hidden>
+            <div>
+              <button class="bare" id="backingToggle" aria-label="和声开关" aria-keyshortcuts="H" aria-pressed="false">
+                <svg class="icon"><use href="#i-harmony"/></svg>和声<i aria-hidden="true"></i>
+              </button>
+              <output id="backingValue" for="backing">—</output>
+            </div>
+            <input type="range" id="backing" min="0" max="100" value="0" aria-label="和声音量">
+          </div>
+        </div>
+        <div class="mix-bar">
+          <div class="presets" role="group" aria-label="快捷混音，恢复各轨上次音量">
+            <button id="pure">纯伴奏</button>
+            <button id="withBacking" hidden>伴奏+和声</button>
+            <button id="backingOnly" hidden>只听和声</button>
+            <button id="vocalsOnly">只听人声</button>
+            <button id="fullMix">原唱全开</button>
+          </div>
+          <button class="outline" id="harmony" hidden><svg class="icon"><use href="#i-split"/></svg><span id="harmonyLabel">分离和声</span></button>
+          <small id="mixHint">点按切换 · 长按提示</small>
+          <button id="guide" class="outline" aria-pressed="false" aria-keyshortcuts="G" title="点按切换，长按临时导唱（G）"><svg class="icon"><use href="#i-guide"/></svg>导唱 <kbd>G</kbd></button>
+        </div>
+      </div>
+      <div id="original" hidden>
+        <svg class="icon"><use href="#i-split"/></svg>
+        <div><strong id="source"></strong><small id="sourceHint"></small></div>
+        <button class="primary" id="separate">分离人声与伴奏</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <form id="routing">
+    <div class="section-bar">
+      <h2 id="settingsTitle">音频设置</h2>
+      <button type="button" id="close" class="bare" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="savedRoute" hidden>
+      <strong id="savedStatus"></strong>
+      <p id="savedOutput"></p><p id="savedInput"></p>
+    </div>
+    <div class="scan"><p id="scanHint">刷新可能短暂加载 ASIO 驱动。机架正在使用声卡时，请勿刷新。</p>
+      <button class="outline" id="refresh" type="button"><svg class="icon"><use href="#i-refresh"/></svg>刷新设备</button>
+    </div>
+    <div id="deviceStatus" role="status"></div>
+    <div class="field"><label for="outDevice">播放输出</label><select id="outDevice" required></select></div>
+    <div class="columns">
+      <div class="field"><label for="left">左声道</label><select id="left"></select></div>
+      <div class="field"><label for="right">右声道</label><select id="right"></select></div>
+    </div>
+    <div class="columns">
+      <div class="field"><label for="inDevice">输入设备</label><select id="inDevice"></select></div>
+      <div class="field"><label for="inChannel">输入通道</label><select id="inChannel"></select></div>
+    </div>
+    <p id="routingHint">仅需在更换或修复通道时刷新并应用。输入仅用于显示电平，不回放麦克风。ASIO 输入须与输出使用同一设备。</p>
+    <div id="deviceError" role="alert"></div>
+    <div class="actions"><button class="bare" id="cancel" type="button">取消</button><button class="primary" id="apply" disabled>应用设置</button></div>
+  </form>
+</dialog>
+<dialog id="lyricsDialog" aria-labelledby="editorTitle">
+  <div class="section-bar">
+    <h2 id="editorTitle">歌词</h2><span id="editorSong"></span>
+    <button type="button" id="lyricClose" class="bare" aria-label="关闭歌词编辑"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="lyric-tabs" role="group" aria-label="编辑模式">
+    <button id="textTab" aria-pressed="true">导入与编辑</button>
+    <button id="timingTab" aria-pressed="false">校时</button>
+    <span id="lyricMethod"></span>
+  </div>
+  <p id="lyricWarning" hidden></p>
+  <div id="textPage">
+    <div class="lyric-source">
+      <button class="outline" id="lyricPick"><svg class="icon"><use href="#i-upload"/></svg>选择文件</button>
+      <input id="lyricFile" type="file" accept=".lrc,.srt,.vtt,.txt" hidden>
+      <label>格式<select id="lyricFormat">
+        <option value="auto">自动识别</option><option value="lrc">LRC</option>
+        <option value="srt">SRT</option><option value="vtt">VTT</option><option value="txt">TXT</option>
+      </select></label>
+      <label>语言<select id="lyricLanguage">
+        <option value="auto">自动</option><option value="zh">普通话</option><option value="yue">粤语</option>
+        <option value="en">英语</option><option value="ja">日语</option><option value="ko">韩语</option>
+        <option value="fr">法语</option><option value="de">德语</option><option value="it">意大利语</option>
+        <option value="pt">葡萄牙语</option><option value="ru">俄语</option><option value="es">西班牙语</option>
+      </select></label>
+    </div>
+    <textarea id="lyricText" dir="auto" aria-label="歌词原文" spellcheck="false" autocomplete="off" placeholder="粘贴原文，或拖入 LRC、SRT、VTT、TXT 文件。纯文本每行一句。"></textarea>
+    <p id="alignmentHint">本地对齐会在本机按原唱自动校准每句时间，保留原词。</p>
+    <p id="saveCaution" hidden>保存原文会用文件自带时间替换当前校时，纯文本会清除时间。</p>
+  </div>
+  <div id="timingPage" hidden>
+    <label for="lyricOffset">整体偏移（秒）</label>
+    <div class="lyric-buttons">
+      <button id="earlier">提前 0.1</button>
+      <input type="number" id="lyricOffset" step="0.01" inputmode="decimal">
+      <button id="later">延后 0.1</button>
+      <button id="zeroOffset" class="bare">归零</button>
+    </div>
+    <label for="lyricLine">逐句定位</label>
+    <select id="lyricLine"></select>
+    <div class="lyric-buttons">
+      <button id="lyricSeek" class="outline" title="跳到这句的起点"></button>
+      <button id="lyricMark">用当前进度设起点</button>
+    </div>
+    <div class="lyric-buttons audition">
+      <button id="lyricPlay">播放</button>
+      <input type="range" id="lyricCursor" min="0" step="0.001" value="0" aria-label="校时播放进度">
+      <output id="lyricClock" for="lyricCursor"></output>
+    </div>
+    <p id="timingTip">正值让歌词延后，负值让歌词提前。拖动进度或播放到目标位置，再设置起点。</p>
+  </div>
+  <p id="lyricMessage" role="status"></p>
+  <div class="lyric-actions">
+    <button id="lyricReload" class="outline" hidden>重载已存内容</button>
+    <button id="lyricSave" class="outline">保存原文</button>
+    <button id="lyricSubmit" class="primary">本地对齐</button>
+    <button id="lyricAdjust" class="primary" hidden>保存校时</button>
+  </div>
+</dialog>
+<dialog id="importDialog" class="transfer" aria-labelledby="importTitle">
+  <div class="section-bar">
+    <h2 id="importTitle">导入歌曲</h2>
+    <button id="importClose" class="bare" aria-label="关闭导入"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="file-line"><svg class="icon"><use href="#i-music"/></svg><strong id="importName"></strong><small id="importSize"></small></div>
+  <div id="audioOptions">
+    <div class="process-options">
+      <label><input type="checkbox" checked disabled>Kim 伴奏<small>必选</small></label>
+      <label><input id="makeHarmony" type="checkbox">分离和声</label>
+      <label><input id="makeMelody" type="checkbox" checked>分析旋律</label>
+    </div>
+    <div class="choice-head"><strong>预先制作调号</strong><small>原调已包含 · 可多选</small></div>
+    <div class="tone-grid" id="prepareKeys" role="group" aria-label="预制调号"></div>
+    <div class="choice-head">
+      <label for="prepareText">歌词（可选）</label>
+      <small id="prepareHint">留空跳过 · 填写后自动对齐</small>
+    </div>
+    <div id="prepareLyrics">
+      <div class="file-line">
+        <button class="outline" id="preparePick"><svg class="icon"><use href="#i-upload"/></svg>选择歌词</button>
+        <input type="file" id="prepareFile" accept=".lrc,.srt,.vtt,.txt" hidden>
+        <button id="prepareClear" class="bare" aria-label="清空歌词">清空</button>
+        <label for="prepareLanguage">语言</label>
+        <select id="prepareLanguage"></select>
+      </div>
+      <textarea id="prepareText" rows="3" spellcheck="false" autocomplete="off" dir="auto" aria-describedby="prepareHint" placeholder="粘贴原文，或拖入 LRC、SRT、VTT、TXT 文件。纯文本每行一句。"></textarea>
+    </div>
+    <p>自动补齐缺少的步骤，保留已有歌词和混音。完成后手动播放。</p>
+  </div>
+  <div id="sharedOptions" hidden>
+    <p>读取文件内的音轨、调号、旋律和歌词，不运行网页脚本。导入后可混音、校时，也能按内含调号再次导出。</p>
+  </div>
+  <p class="transfer-error" role="alert" id="importError"></p>
+  <div class="transfer-actions">
+    <button id="importCancel" class="bare">取消</button>
+    <button id="importConfirm" class="primary">开始分离</button>
+  </div>
+</dialog>
+<dialog id="exportDialog" class="transfer" aria-labelledby="exportTitle">
+  <div class="section-bar">
+    <h2 id="exportTitle">导出演唱文件</h2>
+    <button id="exportClose" class="bare" aria-label="关闭导出"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="file-line"><svg class="icon"><use href="#i-music"/></svg><strong id="exportName"></strong><small id="exportDuration"></small></div>
+  <p id="exportContents"></p>
+  <div class="choice-head"><strong>包含的调号</strong><small id="exportCount"></small></div>
+  <div id="exportKeys" class="tone-grid" role="group" aria-label="导出调号"></div>
+  <div class="tone-legend"><small>已就绪</small><small id="pendingLegend">需制作</small><small id="exportPlan"></small></div>
+  <div class="codecs" role="group" aria-label="音轨格式">
+    <button id="codecOpus" aria-pressed="true"><strong>Opus · 便携</strong><small>每轨立体声 256 kbps</small></button>
+    <button id="codecFlac" aria-pressed="false"><strong>FLAC · 高保真</strong><small>24 位立体声</small></button>
+  </div>
+  <p>单个 HTML，双击即可离线跟唱，也可重新导入春虫鸣唱。</p>
+  <p class="transfer-error" id="exportError" role="alert"></p>
+  <div class="transfer-actions">
+    <small id="exportEstimate"></small>
+    <button id="exportCancel" class="bare">取消</button>
+    <button id="exportConfirm" class="primary">开始导出</button>
+  </div>
+</dialog>
+<div id="drop" hidden><svg class="icon"><use href="#i-upload"/></svg>松开以导入音频、歌词或演唱 HTML</div>
+<div role="alert" id="toast" hidden></div>
+</body>
+</html>

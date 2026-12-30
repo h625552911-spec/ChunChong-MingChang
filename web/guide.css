@@ -1,0 +1,98 @@
+/* Keep the existing device strip flexible beside the guide entry. */
+header.has-guide h1 { width:auto }
+#guideLaunch {
+  margin:0 clamp(16px,2vw,36px) 0 15px; padding:0 11px; height:33px;
+  color:var(--green); background:#203329; border:1px solid #3b5a48;
+  gap:6px; font-size:13px; font-weight:500;
+}
+#guideLaunch .icon { width:16px; height:16px }
+#guideLaunch:hover { background:#2a4433; color:#caffc7; border-color:#699773 }
+
+/* The native modal traps interaction. Its transparent inset shows the actual
+   control, even when it lives in a sticky header or nested stacking context. */
+#guideDialog {
+  --shade:rgb(3 8 9 / .73);
+  position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
+  margin:0; padding:0; border:0; border-radius:0; box-shadow:none;
+  background:transparent; overflow:hidden; overscroll-behavior:contain;
+}
+#guideDialog::backdrop { background:transparent }
+#guideDialog.unanchored { background:var(--shade) }
+#guideDialog.unanchored #guideSpot { display:none }
+#guideSpot {
+  position:absolute; border-radius:11px; border:2px solid var(--green);
+  box-shadow:0 0 0 160vmax var(--shade), inset 0 0 14px #acf2ae13;
+  pointer-events:none;
+}
+#guideCard {
+  position:absolute; width:min(388px,100% - 24px); max-height:calc(100% - 24px);
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  padding:14px 21px 19px; border:1px solid #47564f; border-radius:15px;
+  background:#1c2323; box-shadow:0 12px 44px #0007, 0 2px 8px #0004;
+}
+#guideCard .tour-head, #guideCard .tour-actions { display:flex; align-items:center; gap:9px }
+#guideCount { color:var(--green); font:600 14px var(--mono) }
+#guideTopic { font-size:13px; color:#c9d6d1 }
+#guideClose { margin:-3px -7px -3px auto }
+#guideClose .icon { width:17px; height:17px }
+#guideTrack { display:flex; gap:4px; margin:9px 0 16px }
+#guideTrack i { flex:1; height:3px; border-radius:2px; background:#3b4644 }
+#guideTrack i.filled { background:var(--green) }
+#guideTitle { display:block; font-size:20px; letter-spacing:.01em; line-height:1.42; outline:none }
+#guideText { margin-top:8px; color:#e0e7e4; font-size:14px; line-height:1.7 }
+#guideTip {
+  margin:13px 0 18px; padding-left:10px; border-left:2px solid #75b086;
+  color:#bbd5c5; font-size:13px; line-height:1.6;
+}
+#guideTip.warning { color:var(--peach); border-color:var(--peach) }
+#guideSkip { background:transparent; color:#b4bfbc; margin:0 auto 0 -8px; padding:0 8px }
+#guideSkip:hover { background:#353d3f; color:var(--ink) }
+#guidePrev { background:#30393a }
+#guidePrev:enabled:hover { background:#414c4d }
+#guidePrev, #guideNext { min-width:78px }
+#guideCard .tour-actions { justify-content:flex-end }
+
+@media (max-width:960px) {
+  #guideLaunch { margin:0 12px; padding:0 9px }
+  #guideLaunch .icon { display:none }
+}
+@media (max-width:760px) {
+  header.has-guide h1 { grid-area:1/1; justify-self:start }
+  header.has-guide #audio { justify-self:end }
+  #guideLaunch {
+    grid-area:1/1/2/3; justify-self:center; height:31px;
+    margin:0 0 0 28px; font-size:12px;
+  }
+  #guideCard .tour-actions button { height:40px }
+}
+@media (max-width:365px) {
+  header.has-guide .mark { width:24px }
+  header.has-guide .wordmark { width:77px }
+  header.has-guide h1 { gap:5px }
+  header.has-guide #audio, #guideLaunch { padding:0 6px; gap:4px }
+  #guideLaunch { margin-left:20px }
+}
+@media (max-width:309px) {
+  header.has-guide .wordmark, header.has-guide #audio .icon { display:none }
+  #guideLaunch { margin-left:0 }
+}
+@media (max-width:405px), (max-height:495px) {
+  #guideCard { padding:12px 15px 15px }
+  #guideTrack { margin:7px 0 12px }
+  #guideTitle { font-size:18px }
+  #guideText { line-height:1.6 }
+  #guideTip { margin:12px 0 14px }
+  #guidePrev, #guideNext { min-width:0; padding:0 12px }
+  #guideCard .tour-actions { gap:6px }
+}
+@media (max-height:405px) {
+  #guideCard { width:min(484px,100% - 24px); padding-block:9px 12px }
+  #guideTrack { margin:5px 0 8px }
+  #guideText { margin-top:4px; line-height:1.5 }
+  #guideTip { margin:8px 0 10px }
+  #guideCard .tour-actions button { height:34px }
+}
+@media (forced-colors:active) {
+  #guideCard, #guideSpot { border-color:Highlight }
+  #guideTrack i.filled { background:Highlight; forced-color-adjust:none }
+}

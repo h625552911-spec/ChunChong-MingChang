@@ -1,0 +1,237 @@
+{
+  "shared": {
+    "certifi": {
+      "version": "2026.4.22",
+      "metadata": "4ed6ffe9ccbed05046ab7bff2024cd3ca717295b368bed1fe20a73e365bc415a"
+    },
+    "cffi": {
+      "version": "2.0.0",
+      "metadata": "6444fa102f91029ef6f6d5b5a3860997ad71f6caead0ed00fed678377322dee7"
+    },
+    "charset-normalizer": {
+      "version": "3.4.7",
+      "metadata": "d2596460949144948a802232d3d952c5ed2c24657548159f46f3528ca5f9fabb"
+    },
+    "colorama": {
+      "version": "0.4.6",
+      "metadata": "7baed29eb50c3b29bdb33ff84e3177bf1bc05784f7685ecdcaa4471c7dd810cc"
+    },
+    "cython": {
+      "version": "3.2.4",
+      "metadata": "0902c663dbb5ab5fc0fec679887e464700cdaae14049aca16b6875d71c44a89e"
+    },
+    "dynet38": {
+      "version": "2.2",
+      "metadata": "3c9c93becddff878bb2457d70dde6a86de5f4be9ef7ffedbe8f33adecf9a0359"
+    },
+    "filelock": {
+      "version": "3.25.2",
+      "metadata": "08788fe5b29c21352b7432a67c2bccb2911d2948f9bee3eadee765e49037623e"
+    },
+    "fsspec": {
+      "version": "2026.2.0",
+      "metadata": "3f0e9085bc977a0f9e95bd21a563e2411a4078c0ff02927dbdd345a180a7acfb"
+    },
+    "huggingface-hub": {
+      "version": "0.36.2",
+      "metadata": "4dc2b0a3fb27bcba8b091f98bccff4b94369d269c9768aeaecd0b99d970665d9"
+    },
+    "idna": {
+      "version": "3.13",
+      "metadata": "68224f3fd8881eda7d359484348af33f9dab823431c34f8f58d7c7189edf7d00"
+    },
+    "jinja2": {
+      "version": "3.1.6",
+      "metadata": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8"
+    },
+    "joblib": {
+      "version": "1.5.3",
+      "metadata": "cee9c60896ae4e7a965a840fbde50d111d2f8018f61201d1ed2e9fc3dd4883e6"
+    },
+    "markupsafe": {
+      "version": "2.1.5",
+      "metadata": "89c3656a7895ed821067505270256a35a46d9bb30081fc3c7773819a8495c806"
+    },
+    "mpmath": {
+      "version": "1.3.0",
+      "metadata": "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406"
+    },
+    "nagisa": {
+      "version": "0.2.11",
+      "metadata": "585bc0581c5b6dd07f785130573e470a977ede9c0ec3f1eb086ec0a861f90250"
+    },
+    "networkx": {
+      "version": "3.6.1",
+      "metadata": "aca5d94a97d1f70f301d033addb635f6e66be8973a00aba4127637eed2ef316a"
+    },
+    "numpy": {
+      "version": "1.26.4",
+      "metadata": "5a27a0e272b1f6e597acbbf58e8da39ae350b2318db8df4cf49d72518e62eebc"
+    },
+    "packaging": {
+      "version": "26.2",
+      "metadata": "4f9cbcd7933415a4793f7767c98a2b6a512c823fc81c87337815705f230ecabf"
+    },
+    "psutil": {
+      "version": "7.2.2",
+      "metadata": "a263a40220d921d9cb963fc636d34f817aa2eb72c2696e3e3465d088cdb1976b"
+    },
+    "pycparser": {
+      "version": "3.0",
+      "metadata": "f547a60b0ab54cc2f242213d1f87960ad80df7dd5dfeb98d17a444d48bfb6b93"
+    },
+    "pyyaml": {
+      "version": "6.0.3",
+      "metadata": "847a701020334386852b6e07bad1053cb0ce3da9ee1846e7e9d02b24e8bb3f8d"
+    },
+    "regex": {
+      "version": "2026.4.4",
+      "metadata": "918f789cd8492dba6bdfa57fab3398636b15810a230d35d8ff9e1c7b42bcacf2"
+    },
+    "requests": {
+      "version": "2.33.1",
+      "metadata": "a984181a5ecc84a63e6f0b60eb575890ffe34426e5351955d342aa2b3147b823"
+    },
+    "safetensors": {
+      "version": "0.7.0",
+      "metadata": "8f8c97a6df7b185a07c2b89e7eaf9d13057d657ffb499292efde5b32d614881b"
+    },
+    "scikit-learn": {
+      "version": "1.8.0",
+      "metadata": "95a8f42f4170fc940a71fedfed4fd9353723eb44126130a971a072fe5305d967"
+    },
+    "scipy": {
+      "version": "1.17.1",
+      "metadata": "3a61ac02d145c9ca53f53d3f6f58d09017727a317731d0af02909730d4403e32"
+    },
+    "setuptools": {
+      "version": "65.5.0",
+      "metadata": "80c7a3b78ea0dff1f57855ee795e7d33842a0827aa1ef4ee17ec97172a80c892"
+    },
+    "six": {
+      "version": "1.17.0",
+      "metadata": "562042078c2752549f6d8a7c86dbc5dd708088a7be6d80672ec7b07100b72468"
+    },
+    "soundfile": {
+      "version": "0.13.1",
+      "metadata": "0e4254c32f48852e0789e265aee10208a9bb778113ae8c5420d680393b7d32a1"
+    },
+    "soynlp": {
+      "version": "0.0.493",
+      "metadata": "a35668929dcd500596373b99a11a01ed95b99a6474c6d22b487dceec3c5f54f0"
+    },
+    "sympy": {
+      "version": "1.14.0",
+      "metadata": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595"
+    },
+    "threadpoolctl": {
+      "version": "3.6.0",
+      "metadata": "a45df8d07ea1883d772183a501d7d526076aa70dfcfddb276a2cbdc04def5341"
+    },
+    "tokenizers": {
+      "version": "0.22.2",
+      "metadata": "5ad9bccf21ae53d45f812703c80c7c03ecea300823655a2968f9e6778779bdb3"
+    },
+    "torch": {
+      "version": "2.11.0+cu128",
+      "metadata": "bb53a1e8e258707e738e108afaf1041304fa085a3775206876232345257e00b7"
+    },
+    "tqdm": {
+      "version": "4.67.3",
+      "metadata": "7c0e9a662c19095f339a4b761201eb06cff9c61fb9581535b2f96f44e718ed29"
+    },
+    "transformers": {
+      "version": "4.57.6",
+      "metadata": "91601044a74fe02571a825356754dbbaa9e1d3e3dd3c2237254c15e903e421e3"
+    },
+    "typing-extensions": {
+      "version": "4.15.0",
+      "metadata": "c138378fe8f18934ac99de060535c53ec6c13aeed65e94c32641da7ee3192a72"
+    },
+    "urllib3": {
+      "version": "2.7.0",
+      "metadata": "66147856d30bbb6bed01c6ce3326d0f48d84ed5f286ac177633a1486b82eace5"
+    }
+  },
+  "r2": {
+    "beartype": {
+      "version": "0.21.0",
+      "metadata": "4661d83150dccef2d027a39ea1ffd339db907107875da4ddd1b1bfe2d23fd430"
+    },
+    "rotary-embedding-torch": {
+      "version": "0.6.5",
+      "metadata": "39d93aee7cef3e09af0e88f2e2af2e7b433d1b02253c85962781d5c045cbd988"
+    }
+  },
+  "extra": {
+    "audioread": {
+      "version": "3.1.0",
+      "metadata": "fb8bd8b902ba9ba56d0f9b11caf031819b12fd5d1c59815e3776598d291f6846"
+    },
+    "decorator": {
+      "version": "5.2.1",
+      "metadata": "8bbe9fa7b94da3441b8a75f73412634aefc6855a7d03c8ae69bfbe9bef26281e"
+    },
+    "einops": {
+      "version": "0.8.2",
+      "metadata": "0bd65db043688a44f4a29608c1cba521c932f7ff76f238bbd869441e15012653"
+    },
+    "lazy-loader": {
+      "version": "0.5",
+      "metadata": "ab65c86264937d8ac080d5fc895db927ff2f964a07cb92f91768db155fc0c37c"
+    },
+    "librosa": {
+      "version": "0.10.2",
+      "metadata": "593da349d22fd4449651e4da31d0777c8a5ea0b90e6cd3744df343ea860f4664"
+    },
+    "llvmlite": {
+      "version": "0.47.0",
+      "metadata": "b84c0b0b0e0ffb3e3b2801bc798efbd4b6d1aba3c2fca86b15310361ab1b227d"
+    },
+    "msgpack": {
+      "version": "1.1.2",
+      "metadata": "033b0262cdc2b16fc8866adcd132921112a73340b86511e3d286ddea167b1164"
+    },
+    "numba": {
+      "version": "0.65.1",
+      "metadata": "d92735b6eb20b1d0d83efefa71820c959efac1df9eaad0018fdbb6684ba59835"
+    },
+    "platformdirs": {
+      "version": "4.9.6",
+      "metadata": "7dc437d6904fab5d1b6527ac1bdfe03044e9ad53649dadc143471a6f2472927c"
+    },
+    "pooch": {
+      "version": "1.9.0",
+      "metadata": "7a67b1fba8575748276b1abee0db0d0c7d673d1f4f8f404699e949f1359da962"
+    },
+    "soxr": {
+      "version": "1.1.0",
+      "metadata": "4e2130ae330b85d863346ac935888e66d6816d8e934b6f4416614e8d22a4dc2e"
+    }
+  },
+  "core": {
+    "__init__.py": "6de5cac018e0c994e04e855ef7fe9ed142383e88ffdcdf80463cbc7d5028b21d",
+    "configuration_qwen3_asr.py": "acf6c3f1cb3dc1ea0df621a11f7df6ccca109be73b6bf51508b5052942f5bec1",
+    "korean_dict_jieba.dict": "cc157a9ab78f92bf11ed98a69b285768d6627cf5cd57a581e6c06693effce37d",
+    "LICENSE": "a44a6081c73ad75f0255bb2bb5cab74ef1829565a895a24e53a4f11290ab7655",
+    "modeling_qwen3_asr.py": "2fb5d98da1933748f5117ee05ce4e7150c9ead8154fb8e25f7af3968b853adc7",
+    "processing_qwen3_asr.py": "a61f1fbfc06e3dfc63a2b8d15e3b29e98b032792c3fb7d0e01c04ca9c2181ffb"
+  },
+  "redirector": {
+    "python.exe": "5fec912cd3c47c125754cfbcb9b21ce0b415f860cfa8e2a3b98ceb9cd73bd30f",
+    "pythonw.exe": "5ea0e10b540a308b90c6a68305abde59ce0e38c72d23ad15a1afb772396506eb"
+  },
+  "models": {
+    "round2/MelBandRoformer.ckpt": "87201f4d31afb5bc79993230fc49446918425574db48c01c405e44f365c7559e",
+    "round2/config_vocals_mel_band_roformer_kim.yaml": "32419582fa8c313199ab49be8f5cb2b5e3860769ca045b4788a960d72140cd39",
+    "harmony/mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt": "1de20d459332fe8869aeb01327a31df0032262706e1365114e852dc271779813",
+    "harmony/mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956_config.yaml": "b35077d94861f068097cce1a5e54633c055e7dcc2613eade4e4dc7c7c9c3f48b",
+    "alignment/model.safetensors": "47831d0e82f96b20e9034dba01a075ee06436654719f6a68289e49f1b65ce0e7",
+    "alignment/config.json": "d616c65d46c4b90bdc651b0a0963ea932732241140f337f9bb6b0335a9c8ef09",
+    "alignment/preprocessor_config.json": "45e120a4eda2c20c5d7f2ea9354e63536bf35e27aa573fb7cdf78017b378770d",
+    "alignment/tokenizer_config.json": "3ab80063f8511deb9566e6ad438d17b7a6277fcffd52d92854112f19d36bd81c",
+    "alignment/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "alignment/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "alignment/chat_template.json": "75a8cfca24f00de72d796fbfed6858fc9614ef3dabd8696684cc3bc03a9c58ff"
+  }
+}
