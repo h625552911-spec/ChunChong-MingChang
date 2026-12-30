@@ -1,6 +1,6 @@
-# 春虫鸣唱 1.0.0 · 第三方组件
+# 春虫鸣唱 1.0.1 · 第三方组件
 
-本项目的原创源代码采用 [MPL-2.0](LICENSE)。下列第三方代码、模型和运行库保留各自的版权与许可。对应版本的项目源代码见 [v1.0.0](https://github.com/h625552911-spec/ChunChong-MingChang/tree/v1.0.0)，项目名称与标识见[品牌说明](BRANDING.md)。
+本项目的原创源代码采用 [MPL-2.0](LICENSE)。下列第三方代码、模型和运行库保留各自的版权与许可。对应版本的项目源代码见 [v1.0.1](https://github.com/h625552911-spec/ChunChong-MingChang/tree/v1.0.1)，项目名称与标识见[品牌说明](BRANDING.md)。
 
 ## 仓库内的第三方源码
 

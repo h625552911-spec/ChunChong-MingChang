@@ -1,6 +1,6 @@
 # 构建 Windows x64 首装包
 
-组包使用 Python 3.11 标准库，可离线完成。请使用可信的 [v1.0.0 源码](https://github.com/h625552911-spec/ChunChong-MingChang/tree/v1.0.0) 和同版本 [Windows x64 发行包](https://github.com/h625552911-spec/ChunChong-MingChang/releases/tag/v1.0.0) 内的 `python-base` 目录。无需先运行首装器。
+组包使用 Python 3.11 标准库，可离线完成。请使用可信的 [v1.0.1 源码](https://github.com/h625552911-spec/ChunChong-MingChang/tree/v1.0.1) 和同版本 [Windows x64 发行包](https://github.com/h625552911-spec/ChunChong-MingChang/releases/tag/v1.0.1) 内的 `python-base` 目录。无需先运行首装器。
 
 ## 在 PowerShell 中构建
 
@@ -11,10 +11,12 @@ $base = (Resolve-Path -LiteralPath '.\ChunChong\python-base').Path
 $python = Join-Path -Path $base -ChildPath 'python.exe'
 & $python -I -B -X utf8 .\packaging\build_release.py `
     --python-base $base `
-    --output .\ChunChong-MingChang-1.0.0-Windows-x64.zip
+    --output .\ChunChong-MingChang-1.0.1-Windows-x64.zip
 ```
 
 目标目录须已存在，输出文件名须未被占用。脚本回读 ZIP 并核对每个文件，通过后才保存成品，在终端打印 SHA-256 和文件名。再次构建时请换一个输出文件名。相同输入字节和相同解释器、压缩库版本下，文件顺序、时间戳和属性固定，可直接比较两次输出的 SHA-256。
+
+如已安装 Node.js 20 或更高版本，可在源码根目录运行 `node app/tests/test_web_import.cjs`，检查文件选择、拖放和上传中断后的重试行为。此测试为可选项，构建首装包无需 Node.js。
 
 ## 包内内容
 

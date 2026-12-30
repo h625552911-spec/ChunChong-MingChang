@@ -4,7 +4,7 @@
 
 春虫鸣唱是一款 Windows 本地练唱播放器。把自己的歌拖进来，关掉主唱、留下和声，换到唱得舒服的调。对着旋律和同步歌词练习，也可以把整首歌导成一个 HTML 文件，带到另一台电脑上唱。
 
-[下载 Windows x64 首装包 · 1.0.0](https://github.com/h625552911-spec/ChunChong-MingChang/releases/download/v1.0.0/ChunChong-MingChang-1.0.0-Windows-x64.zip) · [发布页](https://github.com/h625552911-spec/ChunChong-MingChang/releases/tag/v1.0.0) · [SHA-256 校验值](https://github.com/h625552911-spec/ChunChong-MingChang/releases/download/v1.0.0/SHA256SUMS.txt)
+[下载 Windows x64 首装包 · 1.0.1](https://github.com/h625552911-spec/ChunChong-MingChang/releases/download/v1.0.1/ChunChong-MingChang-1.0.1-Windows-x64.zip) · [发布页](https://github.com/h625552911-spec/ChunChong-MingChang/releases/tag/v1.0.1) · [SHA-256 校验值](https://github.com/h625552911-spec/ChunChong-MingChang/releases/download/v1.0.1/SHA256SUMS.txt)
 
 ![春虫鸣唱播放器，旋律、歌词和分轨音量同屏显示](docs/player.png)
 
@@ -24,6 +24,12 @@
 2. 双击 **`启动.bat`**。首装包已带 Python，启动器会从上游下载并校验所需文件。若中途断网，恢复网络后再次启动，已通过校验的文件会跳过。
 3. 安装完成后，播放器会在系统托盘运行，并打开本机网页。首次可跟随「新手引导」操作。**完整安装后可离线使用**，音频分离、变调和歌词对齐都在本机完成。
 
+### 从 1.0.0 升级
+
+1. 右键托盘图标，选择「停止服务并退出」。等任务收尾、程序退出后，完整备份原来的 `ChunChong` 文件夹。
+2. 解压上方的 1.0.1 首装包，把包内的 `ChunChong` 与原来的同名文件夹合并，覆盖同名文件。保留原有的 `library` 曲库和 `models` 模型目录，避免套成两层 `ChunChong`。
+3. 在原目录双击 `启动.bat`。启动器会核验并复用已有组件和模型，缺失或校验失败的文件需要联网补齐。
+
 ## 练第一首歌
 
 1. **设置输出。** 点「设置输出」→「刷新设备」，选支持 48 kHz 的 WASAPI 或 ASIO 输出，为左右声道选两个不同的通道，点「应用设置」。输入默认关闭，启用后只显示电平，不回放麦克风。刷新设备可能加载 ASIO 驱动，请避开其他音频作业。
@@ -31,7 +37,9 @@
 3. **找合适的调。** 原调自动保留，可在 −6 到 +6 半音间调整。例如副歌太高，可以先试 −2。未预制的调号首次使用时需要等待处理。
 4. **反复练一句。** 点已同步的歌词跳到那一句，或按 `←` / `→` 前后移动 5 秒。长按 `G` 临时打开导唱，松开恢复原来的音量。短按 `G` 切换导唱，有独立和声时按 `H` 切换和声。
 
-支持 WAV、FLAC、MP3、M4A 等常见音频格式，单曲上限 512 MiB、1 小时。新歌默认静音主唱或总人声。分离出和声后，可以单独调节伴奏、主唱和和声。
+选择文件和拖放支持相同的格式，包括 WAV、FLAC、MP3、M4A 和 MP4。导入 MP4 时只提取第一条音轨，不播放画面。单曲上限 512 MiB、1 小时。上传中断时，保留导入窗口，连接恢复后可直接重试。
+
+新歌默认静音主唱或总人声。分离出和声后，可以单独调节伴奏、主唱和和声。
 
 ### 歌词早了半拍怎么办？
 
@@ -55,10 +63,10 @@
 
 ## 常用命令
 
-在下载目录打开 PowerShell，执行下列命令，将输出的 SHA-256 与 [SHA256SUMS.txt](https://github.com/h625552911-spec/ChunChong-MingChang/releases/download/v1.0.0/SHA256SUMS.txt) 中同名文件的值核对。
+在下载目录打开 PowerShell，执行下列命令，将输出的 SHA-256 与 [SHA256SUMS.txt](https://github.com/h625552911-spec/ChunChong-MingChang/releases/download/v1.0.1/SHA256SUMS.txt) 中同名文件的值核对。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\ChunChong-MingChang-1.0.0-Windows-x64.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\ChunChong-MingChang-1.0.1-Windows-x64.zip
 ```
 
 在解压后的程序目录中，可按需单独运行以下命令。
@@ -86,8 +94,8 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ChunChong-MingChang-1.0.0-Windows-
 | 分离主唱和和声 | [Mel-Band RoFormer Karaoke 10.1956](https://huggingface.co/nomadkaraoke/public_uvr_models/blob/f47f33a33c05035e6829432e3063c2e37a99263f/mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt) | aufr33、viperx |
 | 匹配歌词时间 | [Qwen3-ForcedAligner-0.6B](https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B) | Qwen 团队 |
 
-变调使用 [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch)。开发者可自行适配其他兼容模型，需要同时核对网络结构、配置、权重校验和输出格式。1.0.0 没有任意替换权重的开关。
+变调使用 [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch)。开发者可自行适配其他兼容模型，需要同时核对网络结构、配置、权重校验和输出格式。1.0.1 没有任意替换权重的开关。
 
-如需从源码构建，请参阅[构建说明](https://github.com/h625552911-spec/ChunChong-MingChang/blob/v1.0.0/BUILD.md)。
+如需从源码构建，请参阅[构建说明](https://github.com/h625552911-spec/ChunChong-MingChang/blob/v1.0.1/BUILD.md)。
 
 项目原创代码采用 [MPL-2.0](LICENSE)。第三方代码、组件与模型沿用各自的许可和使用条件，详见[第三方说明](THIRD-PARTY.md)。项目名称和标识的使用见[品牌说明](BRANDING.md)。

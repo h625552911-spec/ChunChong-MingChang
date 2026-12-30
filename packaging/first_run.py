@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 FLAGS = ("-I", "-B", "-X", "utf8")
 WORK = Path("work/portable")
 MARKER = WORK / "installed.json"

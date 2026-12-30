@@ -51,6 +51,9 @@ async function request(url,options = {}) {
   try {
     res = await fetch(url,{cache:"no-store", ...options});
   } catch {
+    if (options.method==="POST" && (url.startsWith("/api/prepare?") || url.startsWith("/api/import?"))) {
+      throw new Error("上传中断，已保留填写内容。请检查文件是否仍可读取，并确认本地服务正常后重试。");
+    }
     throw new Error("无法连接本地播放器，请检查服务是否运行");
   }
   const body = await res.json().catch(() => null);

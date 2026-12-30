@@ -84,7 +84,7 @@ def _verified(path, item):
 
 
 def _request(item, offset, timeout):
-    headers = {"User-Agent": "ChunChong-MingChang/1.0.0", "Accept-Encoding": "identity"}
+    headers = {"User-Agent": "ChunChong-MingChang/1.0.1", "Accept-Encoding": "identity"}
     if offset:
         headers["Range"] = f"bytes={offset}-"
     # Always obtain a fresh redirect from the pinned URL. Signed CDN links expire.
@@ -239,7 +239,7 @@ def _show(event):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="下载或校验春虫鸣唱 1.0.0 的模型和配置。")
+    parser = argparse.ArgumentParser(description="下载或校验春虫鸣唱 1.0.1 的模型和配置。")
     parser.add_argument("--root", type=Path, help="安装根目录，默认使用脚本所在 packaging 的上级目录")
     parser.add_argument("--only", nargs="+", choices=GROUPS, help="只处理指定模型")
     parser.add_argument("--check", action="store_true", help="仅离线校验，不写入文件")

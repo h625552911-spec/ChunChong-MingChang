@@ -98,7 +98,7 @@ def installed(root):
 
 
 def _fetch(url, path):
-    req = Request(url, headers={"User-Agent": "ChunChong-MingChang/1.0.0",
+    req = Request(url, headers={"User-Agent": "ChunChong-MingChang/1.0.1",
                                 "Accept-Encoding": "identity"})
     digest = hashlib.sha256()
     count = 0

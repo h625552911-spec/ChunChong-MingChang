@@ -3,7 +3,10 @@
 // Native, local file inputs only. An imported HTML file is sent as opaque bytes.
 class SongTransfer {
   static byteLimit = 2*1024**3;
+  // Match audio.FORMATS and share_library.SUFFIXES, including on older page markup.
+  static extensions = [".wav",".flac",".mp3",".opus",".ogg",".m4a",".mp4",".aac",".aif",".aiff",".ape",".wma",".html",".htm"];
   constructor() {
+    $("files").accept = SongTransfer.extensions.join(",");
     this.sending = false;
     this.watch = null;
     for (const mode of ["import","export"]) {
@@ -116,11 +119,12 @@ class SongTransfer {
     if (!this.canStart) return errorMessage("请在当前任务完成并连接播放器后导入。");
     if (files.length!==1) return errorMessage("请一次导入一个音频或演唱 HTML 文件。");
     const file = files[0];
-    const shared = /\.html?$/i.test(file.name);
-    if (!shared && !/^audio\//i.test(file.type || "") &&
-        !/\.(wav|flac|m4a|mp3|aac|opus|ogg|oga|aiff?|ape|wma|alac|ac3|mka|webm|mp4|caf|wv|m4b)$/i.test(file.name)) {
-      return errorMessage("请选择音频或春虫鸣唱导出的演唱 HTML 文件。");
+    const dot = file.name.lastIndexOf(".");
+    const suffix = dot>0 ? file.name.slice(dot).toLowerCase() : "";
+    if (!SongTransfer.extensions.includes(suffix)) {
+      return errorMessage("不支持此文件格式。请选择 WAV、FLAC、MP3、MP4 等含音轨的文件，或春虫鸣唱导出的演唱 HTML。");
     }
+    const shared = suffix===".html" || suffix===".htm";
     if (file.size===0) return errorMessage("文件为空，请重新选择。");
     if (shared && file.size>SongTransfer.byteLimit) return errorMessage("演唱文件超过 2 GiB，无法导入。");
     closePitch();

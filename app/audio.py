@@ -8,7 +8,7 @@ import subprocess
 RATE = 48_000
 MAX_SECONDS = 3600
 FORMATS = {".wav": "wav", ".flac": "flac", ".mp3": "mp3", ".opus": "ogg",
-           ".ogg": "ogg", ".m4a": "mov", ".aac": "aac", ".aif": "aiff",
+           ".ogg": "ogg", ".m4a": "mov", ".mp4": "mov", ".aac": "aac", ".aif": "aiff",
            ".aiff": "aiff", ".ape": "ape", ".wma": "asf"}
 
 

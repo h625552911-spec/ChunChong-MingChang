@@ -1,17 +1,17 @@
-春虫鸣唱 1.0.0 · 组件来源与许可
+春虫鸣唱 1.0.1 · 组件来源与许可
 
 项目原创代码采用 Mozilla Public License 2.0。第三方代码、运行库、模型和配置沿用各自条款。
 版本源码和构建文件
-https://github.com/h625552911-spec/ChunChong-MingChang/tree/v1.0.0
+https://github.com/h625552911-spec/ChunChong-MingChang/tree/v1.0.1
 原创代码许可
-https://github.com/h625552911-spec/ChunChong-MingChang/blob/v1.0.0/LICENSE
+https://github.com/h625552911-spec/ChunChong-MingChang/blob/v1.0.1/LICENSE
 第三方声明及随附许可索引
-https://github.com/h625552911-spec/ChunChong-MingChang/blob/v1.0.0/THIRD-PARTY.md
+https://github.com/h625552911-spec/ChunChong-MingChang/blob/v1.0.1/THIRD-PARTY.md
 
 模型与配置
 源码和首装包均不含模型权重。首次安装会从上游获取模型和运行库，完整安装后可离线使用。
 三个模型的原始下载地址、文件大小与 SHA-256 见 packaging/models.json。
-https://github.com/h625552911-spec/ChunChong-MingChang/blob/v1.0.0/MODELS.md
+https://github.com/h625552911-spec/ChunChong-MingChang/blob/v1.0.1/MODELS.md
 
 • Kim Mel-Band RoFormer，Kimberley Jensen。模型卡标注 MIT。
   https://huggingface.co/KimberleyJSN/melbandroformer

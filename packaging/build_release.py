@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Build the Windows x64 first-install ZIP from a trusted 1.0.0 source tree."""
+"""Build the Windows x64 first-install ZIP from a trusted 1.0.1 source tree."""
 import argparse
 import hashlib
 import json
@@ -14,7 +14,7 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 PREFIX = "ChunChong/"
 BASE_LOCK = "packaging/python-base.lock.json"
 FIRST_RUN = "packaging/first_run.py"

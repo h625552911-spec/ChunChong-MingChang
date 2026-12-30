@@ -235,7 +235,7 @@ class _Redirect(urllib.request.HTTPRedirectHandler):
 
 
 def _receive(wheel, part, offset, timeout, emit):
-    headers = {"Accept-Encoding": "identity", "User-Agent": "ChunChong-MingChang/1.0.0"}
+    headers = {"Accept-Encoding": "identity", "User-Agent": "ChunChong-MingChang/1.0.1"}
     if offset:
         headers["Range"] = f"bytes={offset}-"
     size = wheel["bytes"]

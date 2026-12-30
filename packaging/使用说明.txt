@@ -1,4 +1,4 @@
-春虫鸣唱 1.0.0  ·  Windows x64
+春虫鸣唱 1.0.1  ·  Windows x64
 
 想先听朋友发来的歌？
 如果拿到的是单曲 HTML，只需在确认来源可信后用桌面浏览器打开，点一下播放。
@@ -43,5 +43,5 @@
 停止服务后运行「自检.bat」可离线检查环境。缺少组件时可联网运行「修复.bat」。
 如果浏览器未打开，可在托盘右键复制本地地址。启动日志位于 work\portable\startup.log。
 
-源码与版本说明  https://github.com/h625552911-spec/ChunChong-MingChang/releases/tag/v1.0.0
+源码与版本说明  https://github.com/h625552911-spec/ChunChong-MingChang/releases/tag/v1.0.1
 原创代码采用 MPL-2.0。第三方组件和模型归各自作者所有，适用其各自的许可和使用条件。
